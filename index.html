@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbe292" />
+    <meta name="description" content="A little buttery break. Press, stretch, and squish a soft digital butter block, with adjustable softness and optional squishy sounds." />
+    <title>destress! squish the butter</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./butter.js" defer></script>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="intro">
+        <h1>destress! squish the butter</h1>
+      </header>
+
+      <div class="butter-stage">
+        <canvas id="butter" role="button" tabindex="0" aria-label="Squish the butter. Press and hold Space or Enter, or press and drag to stretch." aria-describedby="instructions">Your browser needs canvas support to squish the butter.</canvas>
+      </div>
+
+      <section class="counter" aria-label="Squish counter">
+        <h2>squish counter</h2>
+        <output id="count" aria-live="polite" aria-atomic="true">0</output>
+      </section>
+
+      <section class="controls" aria-label="Butter controls">
+        <div class="softness-control">
+          <div class="softness-heading"><label for="softness">softness</label><output id="softness-label" for="softness">soft</output></div>
+          <input id="softness" type="range" min="0" max="100" value="65" aria-valuetext="soft" />
+          <div class="range-labels" aria-hidden="true"><span>firm</span><span>extra squishy</span></div>
+        </div>
+        <div class="button-row">
+          <button id="sound" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/><path class="sound-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+            <span id="sound-label">sound off</span>
+          </button>
+          <button id="reset" type="button" aria-label="Reset butter and squish counter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>
+            reset
+          </button>
+        </div>
+      </section>
+
+      <p id="instructions">press & hold to squish <span>·</span> drag to stretch <span>·</span> <kbd>space</kbd> works too</p>
+      <footer class="copyright"><small>© 2026 Esha</small></footer>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <noscript>Turn on JavaScript to play with your butter.</noscript>
+    </main>
+
+    <aside id="milestone-banner" class="milestone-banner" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="milestone-heart" aria-hidden="true">♡</span>
+      <div><strong id="milestone-title"></strong><span id="milestone-message"></span></div>
+      <span class="milestone-sparkle" aria-hidden="true">✦</span>
+    </aside>
+    <div id="sixty-seven" class="sixty-seven" aria-hidden="true" hidden>
+      <span class="big-number">67</span>
+      <span class="sixty-seven-caption">a very important butter moment.</span>
+    </div>
+  </body>
+</html>
