@@ -27,7 +27,7 @@ To configure a fork, open **Settings → Pages**. Under **Build and deployment**
 - **Mouse / touch:** press and hold to compress; drag to stretch; release to rebound.
 - **Keyboard:** focus the butter and hold **Space** or **Enter**. Release to rebound.
 - **Softness:** ranges from firm and quick to extra squishy and slow.
-- **Sound:** optional, off by default, generated locally with Web Audio.
+- **Sound:** optional, off by default, using the bundled `squishsoundeffect.mp3` from 5–6 seconds.
 - **Reset:** resets the shape and counter. Softness is preserved.
 - **Milestones:** a cute banner appears every 50 squishes. Squish 67 brings up a full-screen 67 for 2.5 seconds. Reset clears celebrations and lets you start again.
 

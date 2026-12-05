@@ -26,7 +26,7 @@
   let activePointer = null, keyboardActive = false, pressed = false;
   let grabX = 0, grabY = 0, dragX = 0, dragY = 0;
   let pressure = 0, pressureVelocity = 0;
-  let soundEnabled = false, audioContext, noiseBuffer;
+  let soundEnabled = false, audioContext, squishBuffer;
   let frame = 0, lastTime = 0, lastSound = 0;
   let bannerTimer, takeoverTimer;
   const columns = 32, rows = 12;
@@ -343,45 +343,43 @@
   function initializeAudio() {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) throw new Error('Web Audio is unavailable');
-    if (!audioContext) {
-      audioContext = new Audio();
-      noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate * .6, audioContext.sampleRate);
-      const data = noiseBuffer.getChannelData(0);
-      let sample = 0;
-      for (let i = 0; i < data.length; i++) {
-        sample = (sample + (Math.random() * 2 - 1) * .08) / 1.02;
-        data[i] = sample * 3;
-      }
-    }
-    return audioContext.resume();
+    if (!audioContext) audioContext = new Audio();
+
+    const ready = squishBuffer
+      ? Promise.resolve()
+      : fetch('./squishsoundeffect.mp3')
+          .then(response => {
+            if (!response.ok) throw new Error('Could not load squish sound');
+            return response.arrayBuffer();
+          })
+          .then(data => audioContext.decodeAudioData(data))
+          .then(buffer => { squishBuffer = buffer; });
+
+    return Promise.all([ready, audioContext.resume()]).then(() => undefined);
   }
 
   function playSound(releasing, volume = 1) {
-    if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
+    if (!soundEnabled || !audioContext || audioContext.state !== 'running' || !squishBuffer) return;
+
     const time = audioContext.currentTime;
     lastSound = performance.now();
-    const duration = releasing ? .22 : .32 + softness * .12;
-    const noise = audioContext.createBufferSource(); noise.buffer = noiseBuffer;
-    const filter = audioContext.createBiquadFilter(); filter.type = 'lowpass'; filter.Q.value = 1.5;
-    filter.frequency.setValueAtTime(releasing ? 400 : 1100, time);
-    filter.frequency.exponentialRampToValueAtTime(releasing ? 900 : 220, time + duration);
+    const source = audioContext.createBufferSource();
     const gain = audioContext.createGain();
+
+    source.buffer = squishBuffer;
+    source.playbackRate.setValueAtTime(releasing ? .95 : 1.08, time);
     gain.gain.setValueAtTime(.001, time);
-    gain.gain.exponentialRampToValueAtTime((releasing ? .10 : .19) * volume, time + .03);
-    gain.gain.exponentialRampToValueAtTime(.001, time + duration);
-    noise.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
-    noise.start(time); noise.stop(time + duration);
-    noise.onended = () => { noise.disconnect(); filter.disconnect(); gain.disconnect(); };
-    const tone = audioContext.createOscillator(); tone.type = 'sine';
-    const toneGain = audioContext.createGain();
-    tone.frequency.setValueAtTime(releasing ? 110 : 170, time);
-    tone.frequency.exponentialRampToValueAtTime(releasing ? 185 : 65, time + duration);
-    toneGain.gain.setValueAtTime(.001, time);
-    toneGain.gain.exponentialRampToValueAtTime(.075 * volume, time + .025);
-    toneGain.gain.exponentialRampToValueAtTime(.001, time + duration);
-    tone.connect(toneGain); toneGain.connect(audioContext.destination);
-    tone.start(time); tone.stop(time + duration);
-    tone.onended = () => { tone.disconnect(); toneGain.disconnect(); };
+    gain.gain.exponentialRampToValueAtTime(.42 * volume, time + .015);
+    gain.gain.exponentialRampToValueAtTime(.001, time + .55);
+
+    source.connect(gain);
+    gain.connect(audioContext.destination);
+    source.start(time, 5, 1);
+    source.stop(time + .55);
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+    };
   }
 
   soundButton.addEventListener('click', async () => {
