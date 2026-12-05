@@ -18,6 +18,8 @@ Then open http://localhost:8000. No packages, build tools, external images, or A
 
 The site publishes from the root of the `main` branch. Commit and push changes to update the live website; no build step is needed.
 
+When updating `butter.js`, also change its `?v=` value in `index.html` (a short content hash or a new version number works). This makes browsers request the updated script instead of reusing a cached copy. Reload already-open tabs after the Pages deployment finishes.
+
 To configure a fork, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, and save.
 
 [GitHub Pages publishing documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
