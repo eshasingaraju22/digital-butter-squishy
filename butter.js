@@ -260,6 +260,7 @@
     grabY = clamp((y - height / 2) / blockHeight, -.4, .4);
     dragX = 0; dragY = 0;
     count++; updateCount(); playSound(false); wake();
+    document.dispatchEvent(new Event('butter:squish'));
     celebrateSquish();
   }
 

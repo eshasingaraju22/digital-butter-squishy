@@ -84,3 +84,58 @@ noscript { display: block; text-align: center; padding: 20px; }
   #instructions { bottom: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* The leaderboard stays tucked away until someone wants to open it. */
+.playground { padding-top: max(82px, 8vh); }
+.leaderboard-open { position: absolute; top: max(18px, env(safe-area-inset-top)); right: 24px; min-height: 44px; color: #8d5b4b; background: #fff7d033; border-color: #ac8e4226; }
+.leaderboard-open > span { font-size: 1.3rem; color: #bd5d88; }
+body:has(.leaderboard[open]) { overflow: hidden; }
+.leaderboard { width: min(460px, calc(100% - 32px)); max-height: min(800px, calc(100dvh - 48px)); margin: auto; padding: 26px; border: 1px solid #ebd6a4; border-radius: 28px; background: #fff8e3; color: #66552e; box-shadow: 0 22px 90px #78531e26; overscroll-behavior: contain; }
+.leaderboard::backdrop { background: #49352038; backdrop-filter: blur(5px); }
+.leaderboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.leaderboard-eyebrow { margin: 0 0 5px; color: #94754a; font-size: .6875rem; letter-spacing: .08em; }
+.leaderboard h2 { margin: 0; color: #c34887; font-size: 1.8rem; font-family: ui-rounded, 'Trebuchet MS', sans-serif; letter-spacing: -.04em; line-height: 1.15; }
+.leaderboard .icon-button { flex-shrink: 0; width: 44px; height: 44px; padding: 0; font-size: 1.6rem; border-color: transparent; }
+#leaderboard-description { margin: 12px 0 20px; color: #886d47; font-size: .875rem; line-height: 1.5; }
+.leaderboard-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .75rem; letter-spacing: .025em; border-bottom: 1px solid #e9dab6; padding-bottom: 6px; }
+#leaderboard-refresh { border: 0; min-height: 44px; padding: 6px 8px; font-size: .75rem; }
+.leaderboard-empty { margin: 0; padding: 28px 16px; text-align: center; font-size: .875rem; line-height: 1.6; color: #8e754b; }
+.leaderboard-list { list-style: none; padding: 0; margin: 10px 0 18px; max-height: 230px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.leaderboard-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 10px; border-radius: 12px; min-height: 46px; font-size: .875rem; }
+.leaderboard-list li + li { margin-top: 3px; }
+.leaderboard-list li:nth-child(-n+3) .leaderboard-rank { color: #bc668e; }
+.leaderboard-list li.is-you { background: #fce6eb; }
+.leaderboard-rank { color: #a68b5b; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.leaderboard-player { overflow-wrap: anywhere; }
+.leaderboard-score { color: #a33a73; font-weight: 650; font-variant-numeric: tabular-nums; }
+.leaderboard-join, .leaderboard-member { padding: 20px; border: 1px solid #ecdcb8; background: #f9edcf66; border-radius: 19px; }
+.leaderboard-join > label:first-child { font-size: .9375rem; font-weight: 650; }
+.leaderboard-note { margin: 6px 0 12px; font-size: .75rem; line-height: 1.6; color: #8b7149; }
+#leaderboard-nickname { width: 100%; padding: 12px 13px; min-height: 46px; border: 1px solid #d8c28f; border-radius: 12px; background: #fffbee; color: #66552e; font-size: 16px; }
+#leaderboard-nickname::placeholder { color: #a38a60; }
+.leaderboard-consent { display: flex; align-items: center; gap: 10px; font-size: .75rem; line-height: 1.5; padding: 10px 0; min-height: 48px; cursor: pointer; }
+.leaderboard-consent input { accent-color: #bc5386; flex-shrink: 0; width: 18px; height: 18px; margin: 0; }
+.leaderboard .leaderboard-primary { width: 100%; min-height: 46px; background: #f4c1d6; border-color: #e7a7c3; color: #793958; font-weight: 600; }
+.leaderboard .leaderboard-primary:hover { background: #efb1cc; }
+#leaderboard-privacy { margin-bottom: 0; margin-top: 12px; }
+.leaderboard-member p:first-child { margin: 0; font-size: .875rem; overflow-wrap: anywhere; }
+.leaderboard-personal { margin: 10px 0 4px; font-weight: 650; color: #ac487a; font-size: 1.25rem; }
+#leaderboard-leave { min-height: 44px; font-size: .75rem; margin-top: 12px; }
+.leaderboard-status { font-size: .8125rem; line-height: 1.5; margin: 12px 0 0; color: #a24371; }
+.leaderboard-status:empty { display: none; }
+.leaderboard button:disabled { cursor: wait; opacity: .6; transform: none; }
+@media (min-width: 1600px) { .playground { padding-top: 16vh; } }
+@media (max-width: 600px) {
+  .playground { padding-top: 80px; }
+  .leaderboard-open { right: 20px; top: max(14px, env(safe-area-inset-top)); }
+  .leaderboard { width: 100%; max-width: 100%; margin: auto 0 0; max-height: calc(100dvh - 18px); padding: 24px 20px max(24px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; border-bottom: 0; }
+  .leaderboard-list { max-height: 25dvh; }
+}
+@media (max-width: 360px) {
+  .controls button { padding-inline: 7px; font-size: .75rem; min-height: 44px; }
+  .controls button svg { width: 17px; height: 17px; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .controls { bottom: 88px; }
+  .counter { bottom: 105px; }
+}

@@ -8,11 +8,14 @@
     <title>destress! squish the butter</title>
     <link rel="canonical" href="https://eshasingaraju22.github.io/digital-butter-squishy/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css?v=46080e5f65a5" />
-    <script src="./butter.js?v=10fa5be8167c" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=3686a14f9903" />
+    <script src="./butter.js?v=107c00bf54fc" defer></script>
+    <script src="./leaderboard-config.js?v=b7874d97655e" defer></script>
+    <script src="./leaderboard.js?v=fa6782f0b996" defer></script>
   </head>
   <body>
     <main class="playground">
+      <button id="leaderboard-open" class="leaderboard-open" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">✧</span> leaderboard</button>
       <header class="intro">
         <h1>destress! squish the butter</h1>
       </header>
@@ -49,6 +52,32 @@
       <p id="announcement" class="sr-only" role="status"></p>
       <noscript>Turn on JavaScript to play with your butter.</noscript>
     </main>
+
+    <dialog id="leaderboard" class="leaderboard" aria-labelledby="leaderboard-title" aria-describedby="leaderboard-description">
+      <div class="leaderboard-heading">
+        <div><p class="leaderboard-eyebrow">a little friendly competition</p><h2 id="leaderboard-title">the butter board</h2></div>
+        <button id="leaderboard-close" class="icon-button" type="button" aria-label="Close leaderboard" autofocus>×</button>
+      </div>
+      <p id="leaderboard-description">a tiny hall of fame for very soft achievements.</p>
+      <div class="leaderboard-list-heading"><span>top 20 butter buddies</span><button id="leaderboard-refresh" type="button">refresh</button></div>
+      <p id="leaderboard-empty" class="leaderboard-empty">loading the butter buddies…</p>
+      <ol id="leaderboard-list" class="leaderboard-list" aria-label="Top squishers"></ol>
+      <section id="leaderboard-member" class="leaderboard-member" aria-label="Your leaderboard entry" hidden>
+        <p>you’re on the board, <strong id="leaderboard-name"></strong> ♡</p>
+        <p id="leaderboard-personal" class="leaderboard-personal"></p>
+        <p class="leaderboard-note">squishes since joining · resets won’t erase them</p>
+        <button id="leaderboard-leave" type="button">leave leaderboard</button>
+      </section>
+      <form id="leaderboard-join" class="leaderboard-join">
+        <label for="leaderboard-nickname">want to join?</label>
+        <p class="leaderboard-note">choose a nickname, keep it cute. no account needed.</p>
+        <input id="leaderboard-nickname" name="nickname" type="text" placeholder="e.g. buttercup" minlength="2" maxlength="20" pattern="[A-Za-z0-9][A-Za-z0-9 ._\-]{1,19}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Leaderboard nickname" aria-describedby="leaderboard-privacy" required />
+        <label class="leaderboard-consent"><input id="leaderboard-consent" type="checkbox" required /><span>share my nickname & squish score publicly</span></label>
+        <button id="leaderboard-submit" class="leaderboard-primary" type="submit">join the butter buddies <span aria-hidden="true">♡</span></button>
+        <p id="leaderboard-privacy" class="leaderboard-note">only squishes after joining count. leave anytime to remove your entry. saved to this browser; clearing its data loses access to your entry.</p>
+      </form>
+      <p id="leaderboard-status" class="leaderboard-status" role="status" aria-live="polite"></p>
+    </dialog>
 
     <aside id="milestone-banner" class="milestone-banner" role="status" aria-live="polite" aria-atomic="true" hidden>
       <span class="milestone-heart" aria-hidden="true">♡</span>
