@@ -41,7 +41,7 @@
     if (!joined) return;
     $('#leaderboard-name').textContent = saved.nickname;
     const rank = lastBoard?.player?.rank;
-    $('#leaderboard-personal').textContent = `${saved.score.toLocaleString()} squishes${rank ? ` · #${rank}` : ''}`;
+    $('#leaderboard-personal').textContent = `${saved.score.toLocaleString()} ${saved.score === 1 ? 'squish' : 'squishes'}${rank ? ` · #${rank}` : ''}`;
     leaveButton.textContent = saved.leaving ? 'retry leaving leaderboard' : 'leave leaderboard';
   }
   function render(board) {
@@ -58,7 +58,7 @@
       name.className = 'leaderboard-player'; name.textContent = entry.nickname + (entry.is_you ? ' · you' : '');
       const score = document.createElement('span');
       score.className = 'leaderboard-score'; score.textContent = entry.score.toLocaleString();
-      score.setAttribute('aria-label', `${entry.score.toLocaleString()} squishes`);
+      score.setAttribute('aria-label', `${entry.score.toLocaleString()} ${entry.score === 1 ? 'squish' : 'squishes'}`);
       row.append(rank, name, score); list.append(row);
     }
     updateMember();
