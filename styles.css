@@ -20,7 +20,7 @@ h1 { margin: 0; text-align: center; color: var(--pink); font-family: ui-rounded,
 .butter-stage { position: relative; width: min(1040px, 85vw); height: clamp(290px, 43vh, 490px); margin: 4vh auto 0; }
 #butter { display: block; width: 100%; height: 100%; outline: none; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
 #butter:active { cursor: grabbing; }
-#butter:focus-visible { outline: 3px dashed var(--ink); outline-offset: -12px; border-radius: 45%; }
+.playground:has(#butter:focus-visible) #instructions kbd { border-color: #d3398c; color: #a33a73; background: #fff4cf; }
 .counter { position: absolute; left: 4.2vw; bottom: 45px; }
 .counter h2 { font-size: .875rem; margin: 0 0 12px; font-weight: 500; letter-spacing: .06em; color: #796538; }
 #count { display: block; color: var(--pink); font-weight: 600; font-size: clamp(5rem, 8.5vw, 8.5rem); letter-spacing: -.065em; line-height: .95; min-width: 1.1em; font-variant-numeric: tabular-nums; }

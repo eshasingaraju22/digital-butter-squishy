@@ -18,7 +18,7 @@ Then open http://localhost:8000. No packages, build tools, external images, or A
 
 The site publishes from the root of the `main` branch. Commit and push changes to update the live website; no build step is needed.
 
-When updating `butter.js`, also change its `?v=` value in `index.html` (a short content hash or a new version number works). This makes browsers request the updated script instead of reusing a cached copy. Reload already-open tabs after the Pages deployment finishes.
+When updating `butter.js` or `styles.css`, also change that file’s `?v=` value in `index.html` (a short content hash or a new version number works). This makes browsers request the updated file instead of reusing a cached copy. Reload already-open tabs after the Pages deployment finishes.
 
 To configure a fork, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/(root)**, and save.
 
@@ -33,7 +33,15 @@ To configure a fork, open **Settings → Pages**. Under **Build and deployment**
 - **Reset:** resets the shape and counter. Softness is preserved.
 - **Milestones:** a cute banner appears every 50 squishes. Squish 67 brings up a full-screen 67 for 2.5 seconds. Reset clears celebrations and lets you start again.
 
-The counter and softness are stored only in your browser. The toy works if browser storage is unavailable. It respects reduced-motion preferences, pauses animation when hidden, and uses no analytics or network services.
+The counter and softness are stored only in your browser. The toy works if browser storage is unavailable. It respects reduced-motion preferences and pauses animation when hidden.
+
+## Visitor analytics
+
+[Open the butter site’s GoatCounter dashboard](https://digital-butter-squishy.goatcounter.com/) and sign in with the existing GoatCounter account. This dashboard is private and separate from the portfolio site’s statistics.
+
+GoatCounter records aggregate visits, referrers, and basic device and location statistics. It estimates unique visits within an eight-hour session, so the total is not an exact count of individual people. It does not use tracking cookies, and squish counts are not sent to GoatCounter. Analytics starts when the tracking script is deployed; past traffic cannot be recovered.
+
+Localhost visits are ignored by GoatCounter by default. The butter still works when the analytics script is blocked or unavailable. See [GoatCounter’s instructions](https://www.goatcounter.com/help/skip-own) to exclude your own visits.
 
 ## How it works
 
